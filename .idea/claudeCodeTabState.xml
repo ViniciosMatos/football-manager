@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ClaudeCodeTabState">
+    <option name="tabSessions">
+      <map>
+        <entry key="0">
+          <value>
+            <TabSessionState>
+              <option name="projectPath" value="C:\Users\pichau\OneDrive\Desktop\Novapasta2\ULBRA\estrutura-dados\footbal-manager" />
+              <option name="provider" value="claude" />
+              <option name="cwd" value="C:\Users\pichau\OneDrive\Desktop\Novapasta2\ULBRA\estrutura-dados\footbal-manager" />
+              <option name="model" value="claude-sonnet-5[1m]" />
+              <option name="permissionMode" value="default" />
+              <option name="reasoningEffort" value="medium" />
+              <option name="claudeSupplierId" value="__session_supplier_unavailable__" />
+              <option name="codexSupplierId" value="__session_supplier_unavailable__" />
+              <option name="ompApprovalMode" value="" />
+              <option name="reviewTargetId" value="ff486cdd-6345-4540-aea7-f6c9da931685" />
+            </TabSessionState>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
