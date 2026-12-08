@@ -1,24 +1,47 @@
 package estrutura;
 
 import interfaces.ITipoCasa;
+import modelos.CasaEspecial;
+import modelos.Clube;
+import modelos.Posicao;
 
 public class Tabuleiro{
-    private Posicao inicio;
-    private int numClubes;
-    private int numEspeciais;
+    Posicao inicio;
     private int totalCasas;
+    CasaEspecial[] especiais = new CasaEspecial[]{
+            new CasaEspecial("Inicio", "Você começou o jogo!"),
+            new CasaEspecial("Sorte_azar", "Tire uma carta do baralho"),
+            new CasaEspecial("Pagamento", "Pague o salário dos jogadores"),
+            new CasaEspecial("Premiação", "Receba uma premiação por títulos conquistados")
+    };
 
-    public Tabuleiro(int numClubes, int numEspeciais) {
-        this.numClubes = numClubes;
-        this.numEspeciais = numEspeciais;
-        this.totalCasas = numClubes + numEspeciais;
-        this.inicio = null;
+    public void criarTabuleiro(Clube[] clubes) {
+        totalCasas = clubes.length + especiais.length;
+        ITipoCasa[] casas = new ITipoCasa[totalCasas];
+
+        for (int k = 0; k < especiais.length; k++) {
+            int posicao = Math.round(k * (float) totalCasas / especiais.length);
+            casas[posicao] = especiais[k];
+        }
+
+        int indiceClube = 0;
+        for (int i = 0; i < casas.length; i++) {
+            if (casas[i] == null) {
+                casas[i] = clubes[indiceClube];
+                indiceClube++;
+            }
+        }
+
+        inicio = null;
+        for (ITipoCasa casa : casas) {
+            adicionar(casa);
+        }
+
     }
 
     public void adicionar(ITipoCasa objetoCasa){
         if (inicio == null){
-            Posicao novaPosicao = new Posicao(objetoCasa);
-            inicio = novaPosicao;
+            inicio = new Posicao(objetoCasa);
             inicio.proxima = inicio;
             inicio.anterior = inicio;
             return;

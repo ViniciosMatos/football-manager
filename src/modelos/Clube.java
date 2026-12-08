@@ -69,6 +69,6 @@ public class Clube implements ITipoCasa {
 
     @Override
     public void exibirDetalhes() {
-        System.out.println("modelos.Clube: " + nome);
+        System.out.println(nome);
     }
 }

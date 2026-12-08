@@ -1,7 +1,7 @@
 package estrutura;
 
 public class Menu {
-
+    Tabuleiro tabuleiro;
     public static void exibirMenu() {
         System.out.println("=== Menu ===");
         System.out.println("1. Usar campeonato pré-definido");

@@ -13,7 +13,6 @@ public class CasaEspecial implements ITipoCasa {
 
     @Override
     public void exibirDetalhes() {
-        System.out.println("Casa Especial: " + tipo);
-        System.out.println("Efeito: " + efeito);
+        System.out.println(tipo + " - " + efeito);
     }
 }
