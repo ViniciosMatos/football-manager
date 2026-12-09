@@ -6,9 +6,9 @@ import modelos.Clube;
 import modelos.Posicao;
 
 public class Tabuleiro{
-    Posicao inicio;
+    private Posicao inicio;
     private int totalCasas;
-    CasaEspecial[] especiais = new CasaEspecial[]{
+    private CasaEspecial[] especiais = new CasaEspecial[]{
             new CasaEspecial("Inicio", "Você começou o jogo!"),
             new CasaEspecial("Sorte_azar", "Tire uma carta do baralho"),
             new CasaEspecial("Pagamento", "Pague o salário dos jogadores"),
@@ -42,20 +42,20 @@ public class Tabuleiro{
     public void adicionar(ITipoCasa objetoCasa){
         if (inicio == null){
             inicio = new Posicao(objetoCasa);
-            inicio.proxima = inicio;
-            inicio.anterior = inicio;
+            inicio.setProxima(inicio);
+            inicio.setAnterior(inicio);
             return;
         }
 
         Posicao atual = inicio;
-        while (atual.proxima != inicio) {
-            atual = atual.proxima;
+        while (atual.getProxima() != inicio) {
+            atual = atual.getProxima();
         }
         Posicao novaPosicao = new Posicao(objetoCasa);
-        atual.proxima = novaPosicao;
-        novaPosicao.anterior = atual;
-        novaPosicao.proxima = inicio;
-        inicio.anterior = novaPosicao;
+        atual.setProxima(novaPosicao);
+        novaPosicao.setAnterior(atual);
+        novaPosicao.setProxima(inicio);
+        inicio.setAnterior(novaPosicao);
     }
 
     public Posicao getInicio() {
@@ -74,9 +74,9 @@ public class Tabuleiro{
 
         Posicao atual = inicio;
         do {
-            atual.dadoCasa.exibirDetalhes();
+            atual.getDadoCasa().exibirDetalhes();
             System.out.println("--------------------");
-            atual = atual.proxima;
+            atual = atual.getProxima();
         } while (atual != inicio);
     }
 }

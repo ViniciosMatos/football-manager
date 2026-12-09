@@ -2,7 +2,7 @@ package modelos;
 
 import java.util.ArrayList;
 
-public class Jogador<T> {
+public class Jogador {
     private String nome;
     private ArrayList<Clube> clubes;
     private Posicao posicaoAtual;

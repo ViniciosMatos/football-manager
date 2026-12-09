@@ -45,13 +45,21 @@ public class Menu {
 
     public static Tabuleiro campeonatoPreDefinido(Tabuleiro tabuleiro) {
         System.out.println("Campeonato pré-definido selecionado.");
-        tabuleiro.criarTabuleiro(ClubesPreDefinidos.clubesPadrao);
+        tabuleiro.criarTabuleiro(ClubesPreDefinidos.obterClubesPadrao());
         return tabuleiro;
     }
 
     public static Tabuleiro campeonatoPersonalizado(Tabuleiro tabuleiro) {
         System.out.println("Campeonato personalizado selecionado.");
         int numeroTimes = Integer.parseInt(IO.readln("Digite o número de clubes que deseja adicionar:"));
+
+        if (numeroTimes < 10){
+            System.out.println("O número mínimo de clubes é 10. Definindo para 10 clubes.");
+            numeroTimes = 10;
+        } else if (numeroTimes > 40) {
+            System.out.println("O número máximo de clubes é 40. Definindo para 40 clubes.");
+            numeroTimes = 40;
+        }
 
         Clube[] clubesPersonalizados = new Clube[numeroTimes];
         for (int i = 0; i < numeroTimes; i++) {

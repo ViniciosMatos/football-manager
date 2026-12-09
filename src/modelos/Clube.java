@@ -13,7 +13,7 @@ public class Clube implements ITipoCasa {
     public Clube(String nome, double valorAquisicao) {
         this.nome = nome;
         this.valorAquisicao = valorAquisicao;
-        this.taxaMando = valorAquisicao * ConfiguracoesPadrao.taxaDeMando;
+        this.taxaMando = valorAquisicao * ConfiguracoesPadrao.getTaxaDeMando();
     }
 
     public String getNome() {
@@ -28,24 +28,12 @@ public class Clube implements ITipoCasa {
         return valorAquisicao;
     }
 
-    public void setValorAquisicao(double valorAquisicao) {
-        this.valorAquisicao = valorAquisicao;
-    }
-
     public double getTaxaMando() {
         return taxaMando;
     }
 
-    public void setTaxaMando(double taxaMando) {
-        this.taxaMando = taxaMando;
-    }
-
     public double getMultiplicador() {
         return multiplicador;
-    }
-
-    public void setMultiplicador(double multiplicador) {
-        this.multiplicador = multiplicador;
     }
 
     public Jogador getDono() {
@@ -63,7 +51,7 @@ public class Clube implements ITipoCasa {
     }
 
     public void resetarMultiplicador() {
-        multiplicador = 0.1;
+        multiplicador = 1;
     }
 
     @Override
