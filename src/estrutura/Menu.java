@@ -1,23 +1,66 @@
 package estrutura;
 
+import configs.ClubesPreDefinidos;
+import modelos.Clube;
+
+
 public class Menu {
-    Tabuleiro tabuleiro;
     public static void exibirMenu() {
-        System.out.println("=== Menu ===");
-        System.out.println("1. Usar campeonato pré-definido");
-        System.out.println("2. Criar campeonato personalizado");
-        System.out.println("3. Exibir Tabuleiro");
-        System.out.println("4. Sair");
+        boolean menu = true;
+
+        Tabuleiro tabuleiro = new Tabuleiro();
+        while (menu) {
+
+            System.out.println("=== Menu ===");
+            System.out.println("1. Usar campeonato pré-definido");
+            System.out.println("2. Criar campeonato personalizado");
+            System.out.println("3. Exibir Tabuleiro");
+            System.out.println("4. Sair");
+
+            try {
+                int opcao = Integer.parseInt(IO.readln());
+
+                switch (opcao) {
+                    case 1:
+                        tabuleiro = campeonatoPreDefinido(tabuleiro);
+                        break;
+                    case 2:
+                        tabuleiro = campeonatoPersonalizado(tabuleiro);
+                        break;
+                    case 3:
+                        exibirTabuleiro(tabuleiro);
+                        break;
+                    case 4:
+                        System.out.println("Saindo do programa...");
+                        menu = false;
+                        break;
+                    default:
+                        System.out.println("Opção inválida. Tente novamente.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Entrada inválida. Por favor, insira um número.");
+            }
+        }
     }
 
-    public static void campeonatoPreDefinido() {
+    public static Tabuleiro campeonatoPreDefinido(Tabuleiro tabuleiro) {
         System.out.println("Campeonato pré-definido selecionado.");
-
+        tabuleiro.criarTabuleiro(ClubesPreDefinidos.clubesPadrao);
+        return tabuleiro;
     }
 
-    public static void campeonatoPersonalizado() {
+    public static Tabuleiro campeonatoPersonalizado(Tabuleiro tabuleiro) {
         System.out.println("Campeonato personalizado selecionado.");
-        // Lógica para criar o campeonato personalizado
+        int numeroTimes = Integer.parseInt(IO.readln("Digite o número de clubes que deseja adicionar:"));
+
+        Clube[] clubesPersonalizados = new Clube[numeroTimes];
+        for (int i = 0; i < numeroTimes; i++) {
+            String nome = IO.readln("Digite o nome do clube " + (i + 1) + ":");
+            double valorAquisicao = Double.parseDouble(IO.readln("Digite o valor de aquisição do clube " + (i + 1) + ":"));
+            clubesPersonalizados[i] = new Clube(nome, valorAquisicao);
+        }
+        tabuleiro.criarTabuleiro(clubesPersonalizados);
+        return tabuleiro;
     }
 
     public static void exibirTabuleiro(Tabuleiro tabuleiro) {

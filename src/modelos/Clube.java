@@ -1,20 +1,19 @@
 package modelos;
 
+import configs.ConfiguracoesPadrao;
 import interfaces.ITipoCasa;
 
 public class Clube implements ITipoCasa {
     private String nome;
     private double valorAquisicao;
     private double taxaMando;
-    private double multiplicador;
-    private Jogador dono;
+    private double multiplicador = 1.0;
+    private Jogador dono = null;
 
-    public Clube(String nome, double valorAquisicao, double taxaMando) {
+    public Clube(String nome, double valorAquisicao) {
         this.nome = nome;
         this.valorAquisicao = valorAquisicao;
-        this.taxaMando = taxaMando;
-        this.multiplicador = 1.0;
-        this.dono = null;
+        this.taxaMando = valorAquisicao * ConfiguracoesPadrao.taxaDeMando;
     }
 
     public String getNome() {

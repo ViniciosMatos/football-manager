@@ -58,16 +58,25 @@ public class Tabuleiro{
         inicio.anterior = novaPosicao;
     }
 
+    public Posicao getInicio() {
+        return inicio;
+    }
+
+    public int getTamanho() {
+        return totalCasas;
+    }
+
     public void exibirTabuleiro() {
+        if (inicio == null) {
+            System.out.println("O tabuleiro está vazio.");
+            return;
+        }
+
         Posicao atual = inicio;
         do {
             atual.dadoCasa.exibirDetalhes();
             System.out.println("--------------------");
             atual = atual.proxima;
         } while (atual != inicio);
-    }
-
-    public int getTamanho() {
-        return totalCasas;
     }
 }
