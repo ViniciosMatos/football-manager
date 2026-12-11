@@ -47,20 +47,23 @@ public class Jogador {
     }
 
     public void debitar(double valor) {
-        if (valor < 0) {
-            return;
-        }
-
-        double saldoDisponivel = saldo;
+        if (valor < 0) return;
         saldo -= valor;
 
-        if (saldo >= 0) {
-            return;
-        }
+        if (saldo >= 0) return;
 
         double valorDevido = -saldo;
         saldo = 0;
 
+        venderClube(valorDevido);
+        if (valorDevido > 0) {
+            eliminado = true;
+            IO.println("Jogador " + nome
+                    + " foi eliminado por não conseguir pagar a dívida.");
+        }
+    }
+
+    public void venderClube(double valorDevido){
         while (valorDevido > 0 && possuiClubes()) {
             IO.println("---- CLUBES DISPONÍVEIS PARA VENDA ----");
 
@@ -85,7 +88,7 @@ public class Jogador {
                 Clube clube = clubes.get(indice);
                 double valorVenda = clube.getValorAquisicao() / 2;
 
-                venderClube(clube);
+                removerClube(clube);
                 valorDevido -= valorVenda;
 
             } catch (NumberFormatException e) {
@@ -96,19 +99,14 @@ public class Jogador {
                 IO.println("Dívida restante: " + valorDevido);
             }
         }
-
-        if (valorDevido > 0) {
-            eliminado = true;
-            IO.println("Jogador " + nome
-                    + " foi eliminado por não conseguir pagar a dívida.");
-        }
     }
 
-    public void venderClube(Clube clube){
+    public void removerClube(Clube clube){
         if (clubes.contains(clube)){
-            clubes.remove(clube);
-            creditar(clube.getValorAquisicao() / 2);
             clube.setDono(null);
+            clube.resetarMultiplicador();
+            creditar(clube.getValorAquisicao() / 2);
+            clubes.remove(clube);
         }
     }
 
@@ -147,6 +145,36 @@ public class Jogador {
 
     public int getVoltasPendentes() {
         return voltasPendentes;
+    }
+
+    public void adicionarVoltasPendentes() {
+        voltasPendentes++;
+    }
+
+    public void decrementarVoltasPendentes() {
+        if (voltasPendentes > 0) {
+            voltasPendentes--;
+        }
+    }
+
+    public void setSaldo(double saldo) {
+        this.saldo = saldo;
+    }
+
+    public void setTemporadas(int temporadas) {
+        this.temporadas = temporadas;
+    }
+
+    public void setTaxasRecebidas(double taxasRecebidas) {
+        this.taxasRecebidas = taxasRecebidas;
+    }
+
+    public void setEliminado(boolean eliminado) {
+        this.eliminado = eliminado;
+    }
+
+    public void setClubes(ArrayList<Clube> clubes) {
+        this.clubes = clubes;
     }
 
     public double getTaxasRecebidas() {

@@ -68,9 +68,29 @@ public class Jogo {
     }
 
     public void proximoJogador() {
-        indiceJogadorAtual =
-                (indiceJogadorAtual + 1) % tabuleiro.getJogadores().size();
+        int quantidade = tabuleiro.getJogadores().size();
 
-        jogadorAtual = tabuleiro.getJogadores().get(indiceJogadorAtual);
+        if (quantidade == 0) {
+            return;
+        }
+
+        do {
+            indiceJogadorAtual = (indiceJogadorAtual + 1) % quantidade;
+            jogadorAtual = tabuleiro.getJogadores().get(indiceJogadorAtual);
+        } while (jogadorAtual.isEliminado()
+                && !todosJogadoresEliminados());
+
+        if (jogadorAtual.isEliminado()) {
+            IO.println("Não há jogadores ativos.");
+        }
+    }
+
+    public boolean todosJogadoresEliminados() {
+        for (Jogador jogador : tabuleiro.getJogadores()) {
+            if (!jogador.isEliminado()) {
+                return false;
+            }
+        }
+        return true;
     }
 }

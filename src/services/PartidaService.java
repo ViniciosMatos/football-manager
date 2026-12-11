@@ -28,17 +28,34 @@ public class PartidaService {
         posicaoAtual.removerJogador(jogador);
         for (int i = 0; i < casas; i++) {
             posicaoAtual = posicaoAtual.getProxima();
+            if (posicaoAtual.getDadoCasa() instanceof CasaEspecial especial) {
+                if (especial.getTipo().equals("Inicio")) {
+                    if (jogador.getVoltasPendentes() > 0) {
+                        jogador.decrementarVoltasPendentes();
+                        IO.println("Reposição de volta; não recebeu patrocínio.");
+                    } else {
+                        jogador.creditar(ConfiguracoesPadrao.getPatrocinioInicial());
+                        IO.println("Você passou pelo início e recebeu patrocínio.");
+                    }
+                }
+            }
         }
         jogador.setPosicaoAtual(posicaoAtual);
         posicaoAtual.adicionarJogador(jogador);
+    }
 
-        ITipoCasa casaAtual = jogador.getPosicaoAtual().getDadoCasa();
-
-        if (casaAtual instanceof CasaEspecial especial) {
-            if (especial.getTipo().equals("Inicio")) {
-                IO.println("Você passou pela casa de início e recebeu um patrocínio de " + ConfiguracoesPadrao.getPatrocinioInicial());
-                jogador.creditar(ConfiguracoesPadrao.getPatrocinioInicial());
+    public static void recuarJogador(Jogador jogador, int casas) {
+        Posicao posicaoAtual = jogador.getPosicaoAtual();
+        posicaoAtual.removerJogador(jogador);
+        for (int i = 0; i < casas; i++) {
+            posicaoAtual = posicaoAtual.getAnterior();
+            if (posicaoAtual.getDadoCasa() instanceof CasaEspecial especial){
+                if (especial.getTipo().equals("Inicio")){
+                    jogador.adicionarVoltasPendentes();
+                }
             }
         }
+        jogador.setPosicaoAtual(posicaoAtual);
+        posicaoAtual.adicionarJogador(jogador);
     }
 }
