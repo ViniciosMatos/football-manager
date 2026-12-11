@@ -4,6 +4,7 @@ import configs.ClubesPreDefinidos;
 import configs.JogadoresPreDefinidos;
 import modelos.Clube;
 import modelos.Jogador;
+import services.Jogo;
 
 
 public class Menu {
@@ -46,7 +47,7 @@ public class Menu {
                          editarJogadores(tabuleiro);
                         break;
                     case 7:
-//                        iniciarJogo(tabuleiro);
+                        iniciarJogo(tabuleiro);
                         break;
                     case 0:
                         System.out.println("Saindo do programa...");
@@ -135,7 +136,7 @@ public class Menu {
         IO.println("------- JOGADORES CADASTRADOS -------");
         for (Jogador jogador : tabuleiro.getJogadores()) {
             if (jogador != null) {
-                IO.println("Nome: " + jogador.getNome() + ", Patrimônio: " + jogador.getPatrimonio());
+                IO.println("Nome: " + jogador.getNome() + ", Patrimônio: " + jogador.getSaldo());
             }
         }
         IO.println("-----------------------");
@@ -152,7 +153,7 @@ public class Menu {
                     tabuleiro.removerJogador(nomeRemover);
                     break;
                 case 3:
-                    int index = Integer.parseInt(IO.readln("Digite o índice do jogador que deseja editar (0 a " + (tabuleiro.getJogadores().length - 1) + "): "));
+                    int index = Integer.parseInt(IO.readln("Digite o índice do jogador que deseja editar (0 a " + (tabuleiro.getJogadores().size() - 1) + "): "));
                     String novoNome = IO.readln("Digite o novo nome do jogador: ");
                     tabuleiro.editarJogador(index, novoNome);
                     break;
@@ -170,5 +171,10 @@ public class Menu {
     public static void exibirTabuleiro(Tabuleiro tabuleiro) {
         System.out.println("Exibindo o tabuleiro:");
         tabuleiro.exibirTabuleiro();
+    }
+
+    public static void iniciarJogo(Tabuleiro tabuleiro) {
+        Jogo jogo = new Jogo(tabuleiro);
+        jogo.iniciarJogo();
     }
 }

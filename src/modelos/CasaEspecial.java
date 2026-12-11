@@ -15,4 +15,12 @@ public class CasaEspecial implements ITipoCasa {
     public void exibirDetalhes() {
         System.out.println(tipo + " - " + efeito);
     }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public String getEfeito() {
+        return efeito;
+    }
 }

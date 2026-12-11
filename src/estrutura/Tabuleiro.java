@@ -6,12 +6,12 @@ import modelos.CasaEspecial;
 import modelos.Clube;
 import modelos.Jogador;
 
+import java.util.ArrayList;
+
 public class Tabuleiro {
     private Posicao inicio;
 
-    private Jogador[] jogadores = new Jogador[ConfiguracoesPadrao.getNumMaxJogadores()];
-
-    private Jogador jogadorAtual = jogadores[0];
+    private ArrayList<Jogador> jogadores = new ArrayList<>();
     private int totalCasas;
     private CasaEspecial[] especiais = new CasaEspecial[]{
             new CasaEspecial("Inicio", "Você começou o jogo!"),
@@ -21,6 +21,7 @@ public class Tabuleiro {
     };
 
     public void criarTabuleiro(Clube[] clubes) {
+        inicio = null;
         totalCasas = clubes.length + especiais.length;
         ITipoCasa[] casas = new ITipoCasa[totalCasas];
 
@@ -44,30 +45,29 @@ public class Tabuleiro {
 
     }
 
-    public void adicionarJogador(Jogador novaJogador) {
-        for (Jogador jogador :
-                jogadores) {
-            if (jogador != null && jogador.getNome().equals(novaJogador.getNome())) {
-                IO.println("Jogador com o mesmo nome já existe. Por favor, escolha outro nome.");
+    public void adicionarJogador(Jogador novoJogador) {
+        if (jogadores.size() >= ConfiguracoesPadrao.getNumMaxJogadores()) {
+            IO.println("Limite máximo de jogadores atingido.");
+            return;
+        }
+
+        for (Jogador jogador : jogadores) {
+            if (jogador.getNome().equalsIgnoreCase(novoJogador.getNome())) {
+                IO.println("Já existe um jogador com esse nome.");
                 return;
             }
         }
 
-        for (int i = 0; i < jogadores.length; i++) {
-            if (jogadores[i] == null) {
-                jogadores[i] = novaJogador;
-                novaJogador.setPosicaoAtual(inicio);
-                inicio.adicionarJogador(novaJogador);
-                return;
-            }
-            IO.println("Não é possível adicionar mais jogadores. O limite máximo de jogadores foi atingido.");
-        }
+        jogadores.add(novoJogador);
+        novoJogador.setPosicaoAtual(inicio);
+        inicio.adicionarJogador(novoJogador);
     }
 
     public void removerJogador(String nomeJogador) {
-        for (int i = 0; i < jogadores.length; i++) {
-            if (jogadores[i] != null && jogadores[i].getNome().equals(nomeJogador)) {
-                jogadores[i] = null;
+        for (Jogador jogador : new ArrayList<>(jogadores)) {
+            if (jogador.getNome().equalsIgnoreCase(nomeJogador)) {
+                jogador.getPosicaoAtual().removerJogador(jogador);
+                jogadores.remove(jogador);
                 return;
             }
         }
@@ -75,7 +75,7 @@ public class Tabuleiro {
     }
 
     public void editarJogador(int index, String novoNome) {
-        if (index < 0 || index >= jogadores.length || jogadores[index] == null) {
+        if (index < 0 || index >= jogadores.size() || jogadores.get(index) == null) {
             IO.println("Índice inválido ou jogador não encontrado.");
             return;
         }
@@ -87,7 +87,7 @@ public class Tabuleiro {
             }
         }
 
-        jogadores[index].setNome(novoNome);
+        jogadores.get(index).setNome(novoNome);
     }
 
     public void adicionar(ITipoCasa objetoCasa) {
@@ -117,8 +117,8 @@ public class Tabuleiro {
         return totalCasas;
     }
 
-    public Jogador[] getJogadores() {
-        return jogadores.clone();
+    public ArrayList<Jogador> getJogadores() {
+        return new ArrayList<>(jogadores);
     }
 
     public void exibirTabuleiro() {
@@ -130,9 +130,9 @@ public class Tabuleiro {
         Posicao atual = inicio;
         do {
             atual.getDadoCasa().exibirDetalhes();
-            for (int i = 0; i < atual.getJogadoresNaPosicao().length; i++) {
-                if (atual.getJogadoresNaPosicao()[i] != null) {
-                    System.out.println(atual.getJogadoresNaPosicao()[i].getNome() + " | ");
+            for (Jogador jogador : atual.getJogadoresNaPosicao()) {
+                if (jogador != null) {
+                    System.out.println(jogador.getNome() + " | ");
                 }
             }
             System.out.println("--------------------");
@@ -141,11 +141,18 @@ public class Tabuleiro {
         } while (atual != inicio);
     }
 
-    public void avancarJogador(Jogador jogador, int casas) {
-        Posicao posicaoAtual = jogador.getPosicaoAtual();
+
+
+    public void recuarJogador(Jogador jogador, int casas) {
+        Posicao atual = jogador.getPosicaoAtual();
+        atual.removerJogador(jogador);
+
         for (int i = 0; i < casas; i++) {
-            posicaoAtual = posicaoAtual.getProxima();
+            atual = atual.getAnterior();
         }
-        jogador.setPosicaoAtual(posicaoAtual);
+
+        jogador.setPosicaoAtual(atual);
+        atual.adicionarJogador(jogador);
     }
+
 }
