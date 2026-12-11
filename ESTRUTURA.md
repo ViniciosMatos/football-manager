@@ -49,7 +49,7 @@ footbal-manager\
 | `ConfiguracaoPartida` | `modelo` | Guarda saldo inicial, patrocínio, limite de rodadas, capacidade do histórico e semente aleatória. |
 | `modelos.Jogador` | `modelo` | Guarda nome, saldo, posição, clubes, temporadas, voltas pendentes, estatísticas e estado de eliminação. |
 | `Time` | `modelo` | Representa um clube com nome, valor original, taxa base, proprietário e multiplicador de mando. |
-| `modelos.Posicao` | `modelo` | É um nó do tabuleiro e contém referências para a posição anterior e a próxima, além da casa representada. |
+| `estrutura.Posicao` | `modelo` | É um nó do tabuleiro e contém referências para a posição anterior e a próxima, além da casa representada. |
 | `TipoCasa` | `modelo` | Enumera as casas desta modalidade: Início, Sorte/Revés, Folha Salarial, Premiação e modelos.Clube. |
 | `Carta` | `modelo` | Guarda o identificador e a descrição de um efeito do baralho. |
 | `RegistroTurno` | `modelo` | Registra rodada, jogador, dados, destino e efeito para o histórico. |
@@ -86,7 +86,7 @@ Main
  `-- MenuConsole
      |-- CadastroService --> modelos.Jogador, Time
      `-- PartidaService --> Jogo
-                         |-- estrutura.Tabuleiro --> modelos.Posicao --> Time ou TipoCasa
+                         |-- estrutura.Tabuleiro --> estrutura.Posicao --> Time ou TipoCasa
                          |-- BaralhoService --> Baralho --> Pilha<Carta>
                          |-- PagamentoService --> modelos.Jogador, Time
                          `-- FilaHistorico --> RegistroTurno

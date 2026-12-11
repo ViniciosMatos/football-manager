@@ -1,24 +1,22 @@
 package configs;
 
 public class ConfiguracoesPadrao {
-    private static int numJogadores = 4;
+    private static int numMaxJogadores = 4;
+    private static double patrimonioInicial = 1000000.0;
     private static double taxaDeMando = 0.1;
     private int numRodadas = 10;
 
-    public static int getNumJogadores() {
-        return numJogadores;
+
+    public static int getNumMaxJogadores() {
+        return numMaxJogadores;
     }
 
-    public static void setNumJogadores(int numJogadores) {
-        ConfiguracoesPadrao.numJogadores = numJogadores;
+    public static void setNumMaxJogadores(int numMaxJogadores) {
+        ConfiguracoesPadrao.numMaxJogadores = numMaxJogadores;
     }
 
     public static double getTaxaDeMando() {
         return taxaDeMando;
-    }
-
-    public static void setTaxaDeMando(double taxaDeMando) {
-        ConfiguracoesPadrao.taxaDeMando = taxaDeMando;
     }
 
     public int getNumRodadas() {
@@ -27,5 +25,18 @@ public class ConfiguracoesPadrao {
 
     public void setNumRodadas(int numRodadas) {
         this.numRodadas = numRodadas;
+    }
+
+    public static double getPatrimonioInicial() {
+        return patrimonioInicial;
+    }
+
+    public static void setPatrimonioInicial(double patrimonioInicial) {
+        ConfiguracoesPadrao.patrimonioInicial = patrimonioInicial;
+    }
+
+
+    public static void setTaxaDeMando(double taxaDeMando) {
+        ConfiguracoesPadrao.taxaDeMando = taxaDeMando;
     }
 }
