@@ -4,6 +4,7 @@ import configs.ConfiguracoesPadrao;
 import estrutura.Posicao;
 import interfaces.ITipoCasa;
 import modelos.CasaEspecial;
+import modelos.Clube;
 import modelos.Jogador;
 
 public class PartidaService {
@@ -34,6 +35,7 @@ public class PartidaService {
                         jogador.decrementarVoltasPendentes();
                         IO.println("Reposição de volta; não recebeu patrocínio.");
                     } else {
+                        jogador.incrementarTemporadas();
                         jogador.creditar(ConfiguracoesPadrao.getPatrocinioInicial());
                         IO.println("Você passou pelo início e recebeu patrocínio.");
                     }
@@ -57,5 +59,14 @@ public class PartidaService {
         }
         jogador.setPosicaoAtual(posicaoAtual);
         posicaoAtual.adicionarJogador(jogador);
+    }
+
+    public void cobrarTaxaDeMando(Jogador jogador, Clube clube){
+        if (clube.getDono() != null && clube.getDono() != jogador){
+            double taxa = clube.getTaxaMando() * clube.getMultiplicador();
+            clube.aumentarMultiplicador();
+
+            PagamentoService.pagarAoOutro(jogador, clube.getDono(), taxa);
+        }
     }
 }

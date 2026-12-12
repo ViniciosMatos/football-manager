@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class Tabuleiro {
     private Posicao inicio;
 
-    private static ArrayList<Jogador> jogadores = new ArrayList<>();
+    private final ArrayList<Jogador> jogadores = new ArrayList<>();
     private int totalCasas;
     private CasaEspecial[] especiais = new CasaEspecial[]{
             new CasaEspecial("Inicio", "Você começou o jogo!"),
@@ -81,7 +81,8 @@ public class Tabuleiro {
         }
 
         for (Jogador jogador : jogadores) {
-            if (jogador != null && jogador.getNome().equals(novoNome)) {
+            if (jogador != null
+                    && jogador.getNome().equalsIgnoreCase(novoNome)) {
                 IO.println("Já existe um jogador com esse nome. Por favor, escolha outro nome.");
                 return;
             }
@@ -117,7 +118,7 @@ public class Tabuleiro {
         return totalCasas;
     }
 
-    public static ArrayList<Jogador> getJogadores() {
+    public ArrayList<Jogador> getJogadores() {
         return new ArrayList<>(jogadores);
     }
 

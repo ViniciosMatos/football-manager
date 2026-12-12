@@ -19,41 +19,43 @@ public class Clube implements ITipoCasa {
     public String getNome() {
         return nome;
     }
-
     public void setNome(String nome) {
         this.nome = nome;
     }
-
     public double getValorAquisicao() {
         return valorAquisicao;
     }
-
+    public void setValorAquisicao(double valorAquisicao) {
+        if (valorAquisicao > 0) {
+            this.valorAquisicao = valorAquisicao;
+            this.taxaMando = valorAquisicao * ConfiguracoesPadrao.getTaxaDeMando();
+        }
+    }
     public double getTaxaMando() {
         return taxaMando;
     }
-
+    public void setTaxaMando(double taxaMando) {
+        if (taxaMando >= 0) {
+            this.taxaMando = taxaMando;
+        }
+    }
     public double getMultiplicador() {
         return multiplicador;
     }
-
-    public Jogador getDono() {
-        return dono;
-    }
-
-    public void setDono(Jogador dono) {
-        this.dono = dono;
-    }
-
     public void aumentarMultiplicador() {
         if (multiplicador < 2.0) {
             multiplicador = Math.min(2.0, multiplicador + 0.1);
         }
     }
-
     public void resetarMultiplicador() {
         multiplicador = 1;
     }
-
+    public Jogador getDono() {
+        return dono;
+    }
+    public void setDono(Jogador dono) {
+        this.dono = dono;
+    }
     @Override
     public void exibirDetalhes() {
         System.out.println(nome);

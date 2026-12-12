@@ -17,13 +17,13 @@ public class Jogo {
     }
 
     public void iniciarJogo() {
-        if (Tabuleiro.getJogadores().isEmpty()) {
+        if (tabuleiro.getJogadores().isEmpty()) {
             IO.println("Não há jogadores cadastrados.");
             return;
         }
 
         indiceJogadorAtual = 0;
-        jogadorAtual = Tabuleiro.getJogadores().get(indiceJogadorAtual);
+        jogadorAtual = tabuleiro.getJogadores().get(indiceJogadorAtual);
 
         Carta[] cartas = CartasPreDefinidas.criarCartasPreDefinidas();
         baralhoService.montarBaralho(cartas);
@@ -79,7 +79,7 @@ public class Jogo {
     }
 
     public void proximoJogador() {
-        int quantidade = Tabuleiro.getJogadores().size();
+        int quantidade = tabuleiro.getJogadores().size();
 
         if (quantidade == 0) {
             return;
@@ -87,7 +87,7 @@ public class Jogo {
 
         do {
             indiceJogadorAtual = (indiceJogadorAtual + 1) % quantidade;
-            jogadorAtual = Tabuleiro.getJogadores().get(indiceJogadorAtual);
+            jogadorAtual = tabuleiro.getJogadores().get(indiceJogadorAtual);
         } while (jogadorAtual.isEliminado()
                 && !todosJogadoresEliminados());
 
@@ -97,7 +97,7 @@ public class Jogo {
     }
 
     public boolean todosJogadoresEliminados() {
-        for (Jogador jogador : Tabuleiro.getJogadores()) {
+        for (Jogador jogador : tabuleiro.getJogadores()) {
             if (!jogador.isEliminado()) {
                 return false;
             }
@@ -113,6 +113,7 @@ public class Jogo {
             return;
         }
 
-        baralhoService.executarEfeito(carta, jogadorAtual);
+        baralhoService.executarEfeito(carta, jogadorAtual,
+                tabuleiro.getJogadores());
     }
 }

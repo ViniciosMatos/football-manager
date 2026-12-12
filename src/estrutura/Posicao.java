@@ -8,7 +8,7 @@ public class Posicao {
     private ITipoCasa dadoCasa;
     Posicao anterior;
     Posicao proxima;
-    private Jogador[] jogadoresNaPosicao = new Jogador[ConfiguracoesPadrao.getNumMaxJogadores()];
+    private Jogador[] jogadoresNaPosicao = new Jogador[6];
 
     public Posicao(ITipoCasa dadoCasa) {
         this.dadoCasa = dadoCasa;
@@ -58,6 +58,3 @@ public class Posicao {
         return false;
     }
 }
-
-
-

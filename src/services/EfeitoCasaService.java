@@ -28,12 +28,20 @@ public class EfeitoCasaService {
                 IO.println(jogador.getNome() + " caiu em Sorte/Azar.");
                 break;
             case "Pagamento":
-                jogador.debitar(jogador.getValorTotalDeClubes() * 0.01);
-                IO.println("Você pagou 1% do valor total dos clubes que possui.");
+                if (jogador.possuiClubes()){
+                    jogador.debitar(jogador.getValorTotalDeClubes() * 0.01);
+                    IO.println("Você pagou 1% do valor total dos clubes que possui.");
+                    break;
+                }
+                IO.println("Você não possui clubes para pagar a taxa.");
                 break;
             case "Premiação":
-                jogador.creditar(jogador.getValorTotalDeClubes() * 0.02);
-                IO.println("Você recebeu 2% do valor total dos clubes que possui.");
+                if (jogador.possuiClubes()){
+                    jogador.creditar(jogador.getValorTotalDeClubes() * 0.02);
+                    IO.println("Você recebeu 2% do valor total dos clubes que possui.");
+                    break;
+                }
+                IO.println("Você não possui clubes para receber a premiação.");
                 break;
         }
     }
@@ -43,22 +51,24 @@ public class EfeitoCasaService {
             if (jogador.getSaldo() >= clube.getValorAquisicao()) {
                 String comprar = IO.readln(clube.getNome() + " disponível para compra.\nVocê deseja comprar? (s/n) ");
                 if (comprar.equals("s")) {
-                    jogador.debitar(clube.getValorAquisicao());
-                    clube.setDono(jogador);
-                    jogador.adicionarClube(clube);
-                    IO.println("Você comprou o clube " + clube.getNome() + "!");
+                    jogador.comprarClube(clube);
                 } else {
                     IO.println("Você optou por não comprar o clube " + clube.getNome() + ".");
+                    clube.aumentarMultiplicador();
                 }
             } else {
                 IO.println("Saldo insuficiente para comprar " + clube.getNome() + ".");
+                clube.aumentarMultiplicador();
+
             }
         } else if (clube.getDono() != jogador) {
             double taxa = clube.getTaxaMando()
                     * clube.getMultiplicador();
 
-            jogador.debitar(taxa);
-            clube.getDono().creditar(taxa);
+            PagamentoService.pagarAoOutro(jogador, clube.getDono(), taxa);
+            clube.getDono().adicionarTaxasRecebidas(taxa);
+            clube.aumentarMultiplicador();
+
         }
     }
 }

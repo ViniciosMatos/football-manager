@@ -13,13 +13,15 @@ public class CartasPreDefinidas {
                 new Carta(6, true, "Receba R$ 30.000 por direitos de transmissão"),
                 new Carta(7, false, "Pague R$ 30.000 ao banco por multa da federação"),
                 new Carta(8, false, "Pague R$ 10.000 a cada um dos outros jogadores não eliminados"),
-                new Carta(9, false, "Perdeu um jogador lesionado por 3 partidas! Volte uma casa"),
+                new Carta(9, false, "Pague R$ 50.000 por danos ao patrimônio do clube"),
                 new Carta(10, false, "Volte 3 casas após uma derrota inesperada"),
                 new Carta(11, false, "Pague R$ 40.000 por uma contratação malsucedida"),
                 new Carta(12, false, "Perca 5% do seu patrimônio por problemas financeiros"),
         };
     }
 }
+
+
 
 
 

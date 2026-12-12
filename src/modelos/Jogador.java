@@ -7,15 +7,13 @@ import java.util.ArrayList;
 
 public class Jogador {
     private String nome;
-    private double saldo = ConfiguracoesPadrao.getPatrimonioInicial();;
-    private int temporadas = 0;
-    private int voltasPendentes = 0;
-    private double taxasRecebidas = 0;
-    private boolean eliminado = false;
+    private double saldo = ConfiguracoesPadrao.getPatrimonioInicial();
+    private int temporadas;
+    private int voltasPendentes;
+    private double taxasRecebidas;
+    private boolean eliminado;
     private Posicao posicaoAtual;
-    private ArrayList<Clube> clubes = new ArrayList<>();;
-
-
+    private final ArrayList<Clube> clubes = new ArrayList<>();
 
     public Jogador(String nome, Posicao posicaoInicial) {
         this.nome = nome;
@@ -30,117 +28,38 @@ public class Jogador {
         this.nome = nome;
     }
 
-    public Posicao getPosicaoAtual() {
-        return posicaoAtual;
-    }
-
-    public void setPosicaoAtual(Posicao posicaoAtual) {
-        this.posicaoAtual = posicaoAtual;
-    }
-
     public double getSaldo() {
         return saldo;
     }
 
-    public void creditar(double valor){
-        saldo += valor;
+    public void setSaldo(double saldo) {
+        this.saldo = saldo;
+    }
+
+    public void creditar(double valor) {
+        if (valor > 0) {
+            saldo += valor;
+        }
     }
 
     public void debitar(double valor) {
-        if (valor < 0) return;
-        saldo -= valor;
-
-        if (saldo >= 0) return;
-
-        double valorDevido = -saldo;
-        saldo = 0;
-
-        venderClube(valorDevido);
-        if (valorDevido > 0) {
-            eliminado = true;
-            IO.println("Jogador " + nome
-                    + " foi eliminado por não conseguir pagar a dívida.");
+        if (valor > 0) {
+            services.PagamentoService.processarCobranca(this, null, valor);
         }
-    }
-
-    public void venderClube(double valorDevido){
-        while (valorDevido > 0 && possuiClubes()) {
-            IO.println("---- CLUBES DISPONÍVEIS PARA VENDA ----");
-
-            for (int i = 0; i < clubes.size(); i++) {
-                Clube clube = clubes.get(i);
-                double valorVenda = clube.getValorAquisicao() / 2;
-
-                IO.println(i + " - " + clube.getNome()
-                        + " | Valor de venda: " + valorVenda);
-            }
-
-            try {
-                int indice = Integer.parseInt(
-                        IO.readln("Digite o índice do clube para vender:")
-                );
-
-                if (indice < 0 || indice >= clubes.size()) {
-                    IO.println("Índice inválido.");
-                    continue;
-                }
-
-                Clube clube = clubes.get(indice);
-                double valorVenda = clube.getValorAquisicao() / 2;
-
-                removerClube(clube);
-                valorDevido -= valorVenda;
-
-            } catch (NumberFormatException e) {
-                IO.println("Entrada inválida.");
-            }
-
-            if (possuiClubes()) {
-                IO.println("Dívida restante: " + valorDevido);
-            }
-        }
-    }
-
-    public void removerClube(Clube clube){
-        if (clubes.contains(clube)){
-            clube.setDono(null);
-            clube.resetarMultiplicador();
-            creditar(clube.getValorAquisicao() / 2);
-            clubes.remove(clube);
-        }
-    }
-
-    public boolean isEliminado() {
-        return eliminado;
-    }
-
-    public boolean possuiClubes(){
-        return !clubes.isEmpty();
-    }
-
-    public double getPatrimonioTotal() {
-        double total = saldo;
-        for (Clube clube : clubes) {
-            total += clube.getValorAquisicao();
-        }
-        return total;
-    }
-
-    public double getValorTotalDeClubes() {
-        double total = 0;
-        for (Clube clube : clubes) {
-            total += clube.getValorAquisicao();
-        }
-        return total;
-    }
-
-
-    public void adicionarClube(Clube clube) {
-        clubes.add(clube);
     }
 
     public int getTemporadas() {
         return temporadas;
+    }
+
+    public void incrementarTemporadas() {
+        temporadas++;
+    }
+
+    public void setTemporadas(int temporadas) {
+        if (temporadas >= 0) {
+            this.temporadas = temporadas;
+        }
     }
 
     public int getVoltasPendentes() {
@@ -157,31 +76,83 @@ public class Jogador {
         }
     }
 
-    public void setSaldo(double saldo) {
-        this.saldo = saldo;
+    public double getTaxasRecebidas() {
+        return taxasRecebidas;
     }
 
-    public void setTemporadas(int temporadas) {
-        this.temporadas = temporadas;
+    public void adicionarTaxasRecebidas(double valor) {
+        if (valor > 0) {
+            taxasRecebidas += valor;
+        }
     }
 
     public void setTaxasRecebidas(double taxasRecebidas) {
-        this.taxasRecebidas = taxasRecebidas;
+        if (taxasRecebidas >= 0) {
+            this.taxasRecebidas = taxasRecebidas;
+        }
+    }
+
+    public boolean isEliminado() {
+        return eliminado;
     }
 
     public void setEliminado(boolean eliminado) {
         this.eliminado = eliminado;
     }
 
-    public void setClubes(ArrayList<Clube> clubes) {
-        this.clubes = clubes;
+    public Posicao getPosicaoAtual() {
+        return posicaoAtual;
     }
 
-    public double getTaxasRecebidas() {
-        return taxasRecebidas;
+    public void setPosicaoAtual(Posicao posicaoAtual) {
+        this.posicaoAtual = posicaoAtual;
     }
 
     public ArrayList<Clube> getClubes() {
         return clubes;
+    }
+
+    public boolean possuiClubes() {
+        return !clubes.isEmpty();
+    }
+
+    public void adicionarClube(Clube clube) {
+        if (clube != null && !clubes.contains(clube)) {
+            clubes.add(clube);
+            clube.setDono(this);
+        }
+    }
+
+    public void removerClube(Clube clube) {
+        if (clube != null && clubes.remove(clube)) {
+            clube.setDono(null);
+            clube.resetarMultiplicador();
+        }
+    }
+
+    public void comprarClube(Clube clube) {
+        if (clube == null || clube.getDono() != null) {
+            return;
+        }
+
+        if (saldo >= clube.getValorAquisicao()) {
+            saldo -= clube.getValorAquisicao();
+            adicionarClube(clube);
+            IO.println("Você comprou o clube " + clube.getNome() + "!");
+        }
+    }
+
+    public double getValorTotalDeClubes() {
+        double total = 0;
+
+        for (Clube clube : clubes) {
+            total += clube.getValorAquisicao();
+        }
+
+        return total;
+    }
+
+    public double getPatrimonioTotal() {
+        return saldo + getValorTotalDeClubes();
     }
 }

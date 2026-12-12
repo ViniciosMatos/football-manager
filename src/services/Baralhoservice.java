@@ -1,12 +1,13 @@
 package services;
 
 import estrutura.Posicao;
-import estrutura.Tabuleiro;
+
 import interfaces.ITipoCasa;
 import modelos.Carta;
 import modelos.CasaEspecial;
 import modelos.Jogador;
 
+import java.util.ArrayList;
 import java.util.Random;
 
 public class Baralhoservice {
@@ -89,7 +90,9 @@ public class Baralhoservice {
         return topoBaralho == null;
     }
 
-    public void executarEfeito(Carta carta, Jogador jogador) {
+    public void executarEfeito(Carta carta, Jogador jogador,
+                               ArrayList<Jogador> jogadores) {
+
         IO.print(carta.isSorte() ? "SORTE!! - " : "AZAR... - ");
         IO.println(carta.getDescricao());
 
@@ -104,7 +107,7 @@ public class Baralhoservice {
                 avancarAteInicio(jogador);
                 break;
             case 4:
-                receberDosOutrosJogadores(jogador, 10000);
+                PagamentoService.receberDosOutrosJogadores(jogador, 10000, jogadores);
                 break;
             case 5:
                 jogador.creditar(75000);
@@ -116,10 +119,10 @@ public class Baralhoservice {
                 jogador.debitar(30000);
                 break;
             case 8:
-                pagarAosOutrosJogadores(jogador, 10000);
+                PagamentoService.pagarAosOutrosJogadores(jogador, 10000, jogadores);
                 break;
             case 9:
-                PartidaService.recuarJogador(jogador, 1);
+                jogador.debitar(50000);
                 break;
             case 10:
                 PartidaService.recuarJogador(jogador, 3);
@@ -154,21 +157,5 @@ public class Baralhoservice {
         IO.println("Você avançou até o Início e recebeu o patrocínio.");
     }
 
-    private void receberDosOutrosJogadores(Jogador jogador, double valor) {
-        for (Jogador outro : Tabuleiro.getJogadores()) {
-            if (outro != jogador && !outro.isEliminado()) {
-                outro.debitar(valor);
-                jogador.creditar(valor);
-            }
-        }
-    }
 
-    private void pagarAosOutrosJogadores(Jogador jogador, double valor) {
-        for (Jogador outro : Tabuleiro.getJogadores()) {
-            if (outro != jogador && !outro.isEliminado()) {
-                jogador.debitar(valor);
-                outro.creditar(valor);
-            }
-        }
-    }
 }
