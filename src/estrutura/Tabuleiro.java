@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class Tabuleiro {
     private Posicao inicio;
 
-    private ArrayList<Jogador> jogadores = new ArrayList<>();
+    private static ArrayList<Jogador> jogadores = new ArrayList<>();
     private int totalCasas;
     private CasaEspecial[] especiais = new CasaEspecial[]{
             new CasaEspecial("Inicio", "Você começou o jogo!"),
@@ -117,7 +117,7 @@ public class Tabuleiro {
         return totalCasas;
     }
 
-    public ArrayList<Jogador> getJogadores() {
+    public static ArrayList<Jogador> getJogadores() {
         return new ArrayList<>(jogadores);
     }
 

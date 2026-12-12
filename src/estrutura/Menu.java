@@ -168,11 +168,6 @@ public class Menu {
         }
     }
 
-    public static void exibirTabuleiro(Tabuleiro tabuleiro) {
-        System.out.println("Exibindo o tabuleiro:");
-        tabuleiro.exibirTabuleiro();
-    }
-
     public static void iniciarJogo(Tabuleiro tabuleiro) {
         Jogo jogo = new Jogo(tabuleiro);
         jogo.iniciarJogo();

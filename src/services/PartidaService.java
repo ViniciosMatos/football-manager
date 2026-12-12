@@ -18,7 +18,7 @@ public class PartidaService {
         avancarJogador(jogadorAtual, dado1 + dado2);
 
         ITipoCasa casa = jogadorAtual.getPosicaoAtual().getDadoCasa();
-        IO.println("Casa final: " + jogadorAtual.getPosicaoAtual().getDadoCasa().getClass().getSimpleName());
+        IO.println("Casa final: " + jogadorAtual.getPosicaoAtual().getDadoCasa());
 
         EfeitoCasaService.aplicarEfeitoCasa(jogadorAtual, casa);
     }
