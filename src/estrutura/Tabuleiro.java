@@ -12,6 +12,7 @@ public class Tabuleiro {
     private Posicao inicio;
 
     private final ArrayList<Jogador> jogadores = new ArrayList<>();
+    private final ArrayList<Clube> clubes = new ArrayList<>();
     private int totalCasas;
     private CasaEspecial[] especiais = new CasaEspecial[]{
             new CasaEspecial("Inicio", "Você começou o jogo!"),
@@ -20,9 +21,15 @@ public class Tabuleiro {
             new CasaEspecial("Premiação", "Receba uma premiação por títulos conquistados")
     };
 
-    public void criarTabuleiro(Clube[] clubes) {
+    public void criarTabuleiro(Clube[] clubesNovos) {
         inicio = null;
-        totalCasas = clubes.length + especiais.length;
+        clubes.clear();
+
+        for (Clube clube : clubesNovos) {
+            clubes.add(clube);
+        }
+
+        totalCasas = clubes.size() + especiais.length;
         ITipoCasa[] casas = new ITipoCasa[totalCasas];
 
         for (int k = 0; k < especiais.length; k++) {
@@ -33,62 +40,80 @@ public class Tabuleiro {
         int indiceClube = 0;
         for (int i = 0; i < casas.length; i++) {
             if (casas[i] == null) {
-                casas[i] = clubes[indiceClube];
+                casas[i] = clubes.get(indiceClube);
                 indiceClube++;
             }
         }
 
-        inicio = null;
         for (ITipoCasa casa : casas) {
             adicionar(casa);
         }
-
     }
 
-    public void adicionarJogador(Jogador novoJogador) {
+    public boolean adicionarJogador(Jogador novoJogador) {
+        if (novoJogador == null || novoJogador.getNome().trim().isEmpty()) {
+            IO.println("Nome do jogador não pode ser vazio.");
+            return false;
+        }
+
         if (jogadores.size() >= ConfiguracoesPadrao.getNumMaxJogadores()) {
             IO.println("Limite máximo de jogadores atingido.");
-            return;
+            return false;
         }
 
         for (Jogador jogador : jogadores) {
-            if (jogador.getNome().equalsIgnoreCase(novoJogador.getNome())) {
+            if (jogador.getNome().equalsIgnoreCase(novoJogador.getNome().trim())) {
                 IO.println("Já existe um jogador com esse nome.");
-                return;
+                return false;
             }
+        }
+
+        if (inicio == null) {
+            IO.println("Crie o tabuleiro com os clubes antes de adicionar jogadores.");
+            return false;
         }
 
         jogadores.add(novoJogador);
         novoJogador.setPosicaoAtual(inicio);
         inicio.adicionarJogador(novoJogador);
+        IO.println("Jogador " + novoJogador.getNome() + " criado com sucesso.");
+        return true;
     }
 
-    public void removerJogador(String nomeJogador) {
+    public boolean removerJogador(String nomeJogador) {
         for (Jogador jogador : new ArrayList<>(jogadores)) {
             if (jogador.getNome().equalsIgnoreCase(nomeJogador)) {
                 jogador.getPosicaoAtual().removerJogador(jogador);
                 jogadores.remove(jogador);
-                return;
+                IO.println("Jogador " + jogador.getNome() + " removido com sucesso.");
+                return true;
             }
         }
         IO.println("Jogador não encontrado no tabuleiro.");
+        return false;
     }
 
     public void editarJogador(int index, String novoNome) {
-        if (index < 0 || index >= jogadores.size() || jogadores.get(index) == null) {
+        if (novoNome == null || novoNome.trim().isEmpty()) {
+            IO.println("Nome não pode ser vazio.");
+            return;
+        }
+
+        if (index < 0 || index >= jogadores.size()) {
             IO.println("Índice inválido ou jogador não encontrado.");
             return;
         }
 
-        for (Jogador jogador : jogadores) {
-            if (jogador != null
-                    && jogador.getNome().equalsIgnoreCase(novoNome)) {
-                IO.println("Já existe um jogador com esse nome. Por favor, escolha outro nome.");
+        for (int i = 0; i < jogadores.size(); i++) {
+            if (i != index
+                    && jogadores.get(i).getNome().equalsIgnoreCase(novoNome.trim())) {
+                IO.println("Já existe um jogador com esse nome.");
                 return;
             }
         }
 
-        jogadores.get(index).setNome(novoNome);
+        jogadores.get(index).setNome(novoNome.trim());
+        IO.println("Jogador editado com sucesso.");
     }
 
     public void adicionar(ITipoCasa objetoCasa) {
@@ -120,6 +145,10 @@ public class Tabuleiro {
 
     public ArrayList<Jogador> getJogadores() {
         return new ArrayList<>(jogadores);
+    }
+
+    public ArrayList<Clube> getClubes() {
+        return new ArrayList<>(clubes);
     }
 
     public void exibirTabuleiro() {
@@ -154,6 +183,89 @@ public class Tabuleiro {
 
         jogador.setPosicaoAtual(atual);
         atual.adicionarJogador(jogador);
+    }
+
+    public boolean temClubes() {
+        if (inicio == null) {
+            return false;
+        }
+
+        Posicao atual = inicio;
+        do {
+            if (atual.getDadoCasa() instanceof Clube) {
+                return true;
+            }
+            atual = atual.getProxima();
+        } while (atual != inicio);
+
+        return false;
+    }
+
+    public boolean adicionarClube(Clube novoClube) {
+        if (clubes.size() >= ConfiguracoesPadrao.getNumMaxClubes()) {
+            IO.println("Limite máximo de clubes atingido.");
+            return false;
+        }
+
+        for (Clube clube : clubes) {
+            if (clube.getNome().equalsIgnoreCase(novoClube.getNome())) {
+                IO.println("Já existe um clube com esse nome.");
+                return false;
+            }
+        }
+
+        clubes.add(novoClube);
+        Clube[] atualizados = clubes.toArray(new Clube[0]);
+        criarTabuleiro(atualizados);
+        return true;
+    }
+
+    public void editarClube(int index, String novoNome,
+                            double novoValor, double novaTaxa) {
+        if (index < 0 || index >= clubes.size()) {
+            IO.println("Índice inválido.");
+            return;
+        }
+
+        for (int i = 0; i < clubes.size(); i++) {
+            if (i != index
+                    && clubes.get(i).getNome().equalsIgnoreCase(novoNome)) {
+                IO.println("Já existe um clube com esse nome.");
+                return;
+            }
+        }
+
+        Clube clube = clubes.get(index);
+        clube.setNome(novoNome);
+        clube.setValorAquisicao(novoValor);
+        clube.setTaxaMando(novaTaxa);
+        criarTabuleiro(clubes.toArray(new Clube[0]));
+    }
+
+    public boolean removerClube(int index) {
+        if (clubes.size() <= ConfiguracoesPadrao.getNumMinClubes()) {
+            IO.println("Não é permitido ficar abaixo de 10 clubes.");
+            return false;
+        }
+
+        if (index < 0 || index >= clubes.size()) {
+            IO.println("Índice inválido.");
+            return false;
+        }
+
+        Clube removido = clubes.remove(index);
+        if (removido.getDono() != null) {
+            removido.getDono().removerClube(removido);
+        }
+
+        criarTabuleiro(clubes.toArray(new Clube[0]));
+        return true;
+    }
+
+    public void atualizarSaldoInicialDosJogadores(double novoSaldo) {
+        for (Jogador jogador : jogadores) {
+            jogador.setSaldo(novoSaldo);
+        }
     }
 
 }

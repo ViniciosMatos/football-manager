@@ -6,12 +6,21 @@ import interfaces.ITipoCasa;
 import modelos.CasaEspecial;
 import modelos.Clube;
 import modelos.Jogador;
+import modelos.ResultadoTurno;
+
+import java.util.ArrayList;
+import java.util.Random;
 
 public class PartidaService {
+    private static Random random = new Random(ConfiguracoesPadrao.getSemente());
 
-    public static void jogarTurno(Jogador jogadorAtual) {
-        int dado1 = (int) (Math.random() * 6) + 1;
-        int dado2 = (int) (Math.random() * 6) + 1;
+    public static void configurarSemente(long semente) {
+        random = new Random(semente);
+    }
+
+    public static ResultadoTurno jogarTurno(Jogador jogadorAtual) {
+        int dado1 = random.nextInt(6) + 1;
+        int dado2 = random.nextInt(6) + 1;
 
         IO.println(jogadorAtual.getNome() + " lançou " + dado1 + " + " + dado2
                 + " = " + (dado1 + dado2));
@@ -19,9 +28,49 @@ public class PartidaService {
         avancarJogador(jogadorAtual, dado1 + dado2);
 
         ITipoCasa casa = jogadorAtual.getPosicaoAtual().getDadoCasa();
-        IO.println("Casa final: " + jogadorAtual.getPosicaoAtual().getDadoCasa());
+        String casaDestino;
 
-        EfeitoCasaService.aplicarEfeitoCasa(jogadorAtual, casa);
+        if (casa instanceof Clube clube) {
+            casaDestino = "Clube: " + clube.getNome();
+        } else if (casa instanceof CasaEspecial especial) {
+            casaDestino = "Casa especial: " + especial.getTipo();
+        } else {
+            casaDestino = "Casa desconhecida";
+        }
+
+        IO.println("Casa final: " + casaDestino);
+        String efeito = EfeitoCasaService.aplicarEfeitoCasa(jogadorAtual, casa);
+
+        return new ResultadoTurno(dado1, dado2, casaDestino, efeito);
+    }
+
+    public static ResultadoTurno jogarTurno(Jogador jogadorAtual,
+                                            Baralhoservice baralho,
+                                            ArrayList<Jogador> jogadores) {
+        int dado1 = random.nextInt(6) + 1;
+        int dado2 = random.nextInt(6) + 1;
+
+        IO.println(jogadorAtual.getNome() + " lançou " + dado1 + " + " + dado2
+                + " = " + (dado1 + dado2));
+
+        avancarJogador(jogadorAtual, dado1 + dado2);
+
+        ITipoCasa casa = jogadorAtual.getPosicaoAtual().getDadoCasa();
+        String casaDestino;
+
+        if (casa instanceof Clube clube) {
+            casaDestino = "Clube: " + clube.getNome();
+        } else if (casa instanceof CasaEspecial especial) {
+            casaDestino = "Casa especial: " + especial.getTipo();
+        } else {
+            casaDestino = "Casa desconhecida";
+        }
+
+        IO.println("Casa final: " + casaDestino);
+        String efeito = EfeitoCasaService.aplicarEfeitoCasa(
+                jogadorAtual, casa, baralho, jogadores);
+
+        return new ResultadoTurno(dado1, dado2, casaDestino, efeito);
     }
 
     public static void avancarJogador(Jogador jogador, int casas) {

@@ -6,37 +6,41 @@ import modelos.Jogador;
 import java.util.ArrayList;
 
 public class PagamentoService {
-    public static void processarCobranca(Jogador devedor, Jogador credor, double valor) {
+    public static double processarCobranca(Jogador devedor, Jogador credor, double valor) {
         if (devedor == null || valor <= 0 || devedor.isEliminado()) {
-            return;
+            return 0;
         }
 
-        double saldo = devedor.getSaldo();
-        double pagamentoDisponivel = Math.min(saldo, valor);
+        valor = arredondar(valor);
 
-        devedor.setSaldo(saldo - pagamentoDisponivel);
+        double saldo = devedor.getSaldo();
+        double pagamentoDisponivel = arredondar(Math.min(saldo, valor));
+        double totalPago = pagamentoDisponivel;
+
+        devedor.setSaldo(arredondar(saldo - pagamentoDisponivel));
         if (credor != null) {
             credor.creditar(pagamentoDisponivel);
         }
 
-        double restante = valor - pagamentoDisponivel;
+        double restante = arredondar(valor - pagamentoDisponivel);
 
         while (restante > 0 && devedor.possuiClubes()) {
             ArrayList<Clube> clubes = devedor.getClubes();
             Clube menor = clubes.get(0);
 
             for (int i = 1; i < clubes.size(); i++) {
-                Clube clubeAtual = clubes.get(i);
-                if (clubeAtual.getValorAquisicao() < menor.getValorAquisicao()) {
-                    menor = clubeAtual;
+                Clube atual = clubes.get(i);
+                if (atual.getValorAquisicao() < menor.getValorAquisicao()) {
+                    menor = atual;
                 }
             }
 
-            double venda = menor.getValorAquisicao() / 2.0;
+            double venda = arredondar(menor.getValorAquisicao() / 2.0);
             devedor.removerClube(menor);
 
-            double pagamentoVenda = Math.min(venda, restante);
-            restante -= pagamentoVenda;
+            double pagamentoVenda = arredondar(Math.min(venda, restante));
+            restante = arredondar(restante - pagamentoVenda);
+            totalPago = arredondar(totalPago + pagamentoVenda);
 
             if (credor != null) {
                 credor.creditar(pagamentoVenda);
@@ -57,6 +61,12 @@ public class PagamentoService {
             IO.println("Jogador " + devedor.getNome()
                     + " foi eliminado por falência.");
         }
+
+        return totalPago;
+    }
+
+    public static double arredondar(double valor) {
+        return Math.round(valor * 100.0) / 100.0;
     }
 
     public static void receberDosOutrosJogadores(Jogador jogador, double valor,
@@ -77,7 +87,7 @@ public class PagamentoService {
         }
     }
 
-    public static void pagarAoOutro(Jogador devedor, Jogador credor, double valor) {
-        processarCobranca(devedor, credor, valor);
+    public static double pagarAoOutro(Jogador devedor, Jogador credor, double valor) {
+        return processarCobranca(devedor, credor, valor);
     }
 }

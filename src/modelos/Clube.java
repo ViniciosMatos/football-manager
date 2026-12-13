@@ -9,6 +9,7 @@ public class Clube implements ITipoCasa {
     private double taxaMando;
     private double multiplicador = 1.0;
     private Jogador dono = null;
+    private double totalTaxaCobrada = 0.0;
 
     public Clube(String nome, double valorAquisicao) {
         this.nome = nome;
@@ -55,6 +56,14 @@ public class Clube implements ITipoCasa {
     }
     public void setDono(Jogador dono) {
         this.dono = dono;
+    }
+    public double getTotalTaxaCobrada() {
+        return totalTaxaCobrada;
+    }
+    public void cobrarTaxa(double valor) {
+        if (valor > 0) {
+            totalTaxaCobrada += valor;
+        }
     }
     @Override
     public void exibirDetalhes() {

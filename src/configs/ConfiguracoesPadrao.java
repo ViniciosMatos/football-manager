@@ -27,6 +27,12 @@ public class ConfiguracoesPadrao {
         return numMaxClubes;
     }
 
+    public static void setNumMaxClubes(int numMaxClubes) {
+        if (numMaxClubes >= 10 && numMaxClubes <= 40) {
+            ConfiguracoesPadrao.numMaxClubes = numMaxClubes;
+        }
+    }
+
     public static int getNumMinJogadores() {
         return numMinJogadores;
     }

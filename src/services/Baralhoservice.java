@@ -10,13 +10,19 @@ import modelos.Jogador;
 import java.util.ArrayList;
 import java.util.Random;
 
+import configs.ConfiguracoesPadrao;
+
 public class Baralhoservice {
     private Carta topoBaralho;
     private Carta topoDescarte;
     private final Random random;
 
     public Baralhoservice() {
-        this.random = new Random();
+        this.random = new Random(ConfiguracoesPadrao.getSemente());
+    }
+
+    public Baralhoservice(long semente) {
+        this.random = new Random(semente);
     }
 
     public void montarBaralho(Carta[] cartas) {
