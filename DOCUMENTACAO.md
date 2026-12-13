@@ -277,14 +277,15 @@ Tarefas implementadas:
 
 ## 13. Declaração de uso de IA
 
-Ferramentas de IA podem ser utilizadas para orientação, explicação, revisão de código e geração de documentação. O conteúdo gerado deve ser verificável por compilação e testes no projeto.
+Utilizei ferramentas de inteligência artificial como apoio para compreender conceitos, revisar trechos de código, identificar erros e elaborar a documentação deste projeto.
 
-Uso esperado da IA nesta entrega:
+A implementação, testes e decisões finais foram realizados por mim. Todo o código gerado com apoio da IA foi revisado, ajustado e testado antes da entrega.
 
-- apoio à organização das classes;
-- revisão de regras e estruturas;
-- correções de código;
-- elaboração da documentação.
 
-Todo resultado deve ser conferido no terminal, no código-fonte e nos testes executados.
+A IA foi utilizada como ferramenta auxiliar de programação, sem implementar integralmente o projeto. Ela contribuiu principalmente com:
 
+- organização das classes e pastas;
+- correção de erros;
+- explicação de estruturas de dados;
+- implementação e revisão de regras do jogo;
+- elaboração de partes da documentação.
