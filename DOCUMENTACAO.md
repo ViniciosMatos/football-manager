@@ -152,12 +152,6 @@ Ao retroceder, cruzar o Início registra uma volta pendente. Retroceder não con
 
 Legenda: `[S8] Passagem pelo Início, patrocínio recebido e temporada incrementada.`
 
-### Screenshot S9 — Volta pendente
-
-Espaço reservado para um retrocesso cruzando o Início.
-
-Legenda: `[S9] Retrocesso cruzando o Início, com mensagem de reposição de volta e sem patrocínio.`
-
 ## 8. Compra e taxa de mando
 
 Quando o jogador para em um clube sem proprietário:
